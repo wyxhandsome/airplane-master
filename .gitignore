@@ -1,0 +1,14 @@
+# 忽略操作系统文件
+Thumbs.db
+.DS_Store
+
+# 忽略编辑器文件
+.vscode/
+.idea/
+
+# 忽略npm依赖
+node_modules/
+
+# 忽略构建文件
+build/
+dist/

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打飞机大师</title>
+    <meta name="description" content="打飞机大师游戏视频展示">
+    <meta name="keywords" content="打飞机,游戏,视频,大师">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        video {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .vote-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .vote-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .vote-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .vote-btn:hover {
+            background-color: #45a049;
+        }
+        .vote-results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>打飞机大师</h1>
+    </header>
+    <main>
+        <section class="video-section">
+            <h2>游戏视频</h2>
+            <video controls>
+                <source src="2月28日(1).mp4" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+        </section>
+        <section class="vote-section">
+            <h2>投票</h2>
+            <p>觉得这个视频怎么样？</p>
+            <div class="vote-options">
+                <button class="vote-btn" onclick="vote('厉害')">厉害</button>
+                <button class="vote-btn" onclick="vote('十分厉害')">十分厉害</button>
+            </div>
+            <div class="vote-results" id="voteResults">
+                <p>厉害: <span id="goodCount">0</span> 票</p>
+                <p>十分厉害: <span id="greatCount">0</span> 票</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 打飞机大师</p>
+    </footer>
+    <script>
+        // 初始化投票计数
+        let votes = {
+            '厉害': 0,
+            '十分厉害': 0
+        };
+        
+        // 从本地存储加载投票数据
+        function loadVotes() {
+            const savedVotes = localStorage.getItem('airplaneMasterVotes');
+            if (savedVotes) {
+                votes = JSON.parse(savedVotes);
+                updateVoteResults();
+            }
+        }
+        
+        // 更新投票结果显示
+        function updateVoteResults() {
+            document.getElementById('goodCount').textContent = votes['厉害'];
+            document.getElementById('greatCount').textContent = votes['十分厉害'];
+        }
+        
+        // 处理投票
+        function vote(option) {
+            votes[option]++;
+            localStorage.setItem('airplaneMasterVotes', JSON.stringify(votes));
+            updateVoteResults();
+            alert('投票成功！');
+        }
+        
+        // 页面加载时加载投票数据
+        window.onload = loadVotes;
+    </script>
+</body>
+</html>
